@@ -306,3 +306,19 @@ GitHub: https://github.com/BANNUALLU
 ## License
 
 Refer to the original LICENSE file included in this repository.
+
+## Problem Statement 2 — DevOps Automation
+
+Two Python automation scripts have been implemented
+and tested on AWS EC2.
+
+| Objective | Script | Status |
+|---|---|---|
+| System Health Monitoring | [system_health.py](scripts/system_health.py) | Completed |
+| Application Health Checker | [application_health.py](scripts/application_health.py) | Completed |
+
+Both healthy and failure conditions were tested successfully.
+
+For execution instructions, dependencies and test results,
+refer to the [Automation Scripts Documentation](scripts/README.md).
+
