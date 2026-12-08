@@ -2,10 +2,18 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: wisecow-ingress
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: default-wisecow-https-redirect@kubernetescrd
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - wisecow.oralai.site
+      secretName: wisecow-tls
   rules:
-    - http:
+    - host: wisecow.oralai.site
+      http:
         paths:
           - path: /
             pathType: Prefix
