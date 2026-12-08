@@ -31,3 +31,20 @@ jobs:
           tags: |
             bannu123456/wisecow:latest
             bannu123456/wisecow:${{ github.sha }}
+  deploy:
+    needs: build-and-push
+    runs-on: [self-hosted, Linux, X64, wisecow-deploy]
+
+    steps:
+      - name: Deploy Wisecow to Kubernetes
+        run: |
+          kubectl --kubeconfig="$HOME/.kube/config" \
+            set image deployment/wisecow \
+            wisecow=bannu123456/wisecow:${{ github.sha }} \
+            -n default
+
+      - name: Verify deployment
+        run: |
+          kubectl --kubeconfig="$HOME/.kube/config" \
+            rollout status deployment/wisecow \
+            -n default --timeout=180s
